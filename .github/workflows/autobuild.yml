@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -24,9 +24,45 @@ jobs:
       - run: yarn test --runInBand
       - run: yarn run release
       - run: yarn run demo
-      - name: Deploy demo
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
         with:
-          personal_token: ${{ secrets.ACCESS_TOKEN }}
-          publish_dir: ./build
+          name: demo
+          path: build/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: demo-pages
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: demo
+          path: build
+      - name: Update the existing demo branch
+        working-directory: site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm --ignore-unmatch -- 'index_bundle.js' 'index_bundle.js.LICENSE.txt' '*.viewer.*.js' 'viewer.*.js' 'viewer.*.js.LICENSE.txt'
+          cp -R ../build/. .
+          git add -- index.html '*.js' '*.js.LICENSE.txt'
+          if ! git diff --cached --quiet; then
+            git commit -m "Build demo for $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+      # A push with the workflow token does not start a Pages build on its own.
+      - name: Request a build of the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
