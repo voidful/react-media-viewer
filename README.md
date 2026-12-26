@@ -102,4 +102,25 @@ named export `<SizedPlayer url="/video.mp4" aspectRatio="4:3" />`.
 
 These third-party examples depend on provider availability and browser codec support.
 
-Source | demo link\n---- | -----------\n`YouTube`| https://www.youtube.com/watch?v=oUFJJNQGwhk\n`SoundCloud` | https://soundcloud.com/miami-nights-1984/accelerated\n`Facebook` | https://www.facebook.com/facebook/videos/10153231379946729/\n`Vimeo` | https://vimeo.com/90509568\n`Twitch` | https://www.twitch.tv/videos/106400740\n`Streamable` | https://streamable.com/moo\n`Wistia` | https://home.wistia.com/medias/e4a27b971d\n`DailyMotion` | https://www.dailymotion.com/video/x5e9eog\n`Mixcloud` | https://www.mixcloud.com/mixcloud/meet-the-curators/\n`Vidyard` | https://video.vidyard.com/watch/YBvcF2BEfvKdowmfrRwk57\n`mp4` | https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4\n`webm` | https://test-videos.co.uk/vids/bigbuckbunny/webm/vp8/360/Big_Buck_Bunny_360_10s_1MB.webm\n`ogv` | https://filesamples.com/samples/video/ogv/sample_640x360.ogv\n`mp3` | https://storage.googleapis.com/media-session/elephants-dream/the-wires.mp3\n`HLS(m3u8)` | https://bitdash-a.akamaihd.net/content/MI201109210084_1/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8\n`DASH(mpd)` | http://dash.edgesuite.net/envivio/EnvivioDash3/manifest.mpd\n\n## Acknowledgments\n\nInspired by [react-themed-player](https://github.com/vivek-nutcrackerz/react-themed-player).\n
+Source | demo link
+---- | -----------
+`YouTube`| https://www.youtube.com/watch?v=oUFJJNQGwhk
+`SoundCloud` | https://soundcloud.com/miami-nights-1984/accelerated
+`Facebook` | https://www.facebook.com/facebook/videos/10153231379946729/
+`Vimeo` | https://vimeo.com/90509568
+`Twitch` | https://www.twitch.tv/videos/106400740
+`Streamable` | https://streamable.com/moo
+`Wistia` | https://home.wistia.com/medias/e4a27b971d
+`DailyMotion` | https://www.dailymotion.com/video/x5e9eog
+`Mixcloud` | https://www.mixcloud.com/mixcloud/meet-the-curators/
+`Vidyard` | https://video.vidyard.com/watch/YBvcF2BEfvKdowmfrRwk57
+`mp4` | https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4
+`webm` | https://test-videos.co.uk/vids/bigbuckbunny/webm/vp8/360/Big_Buck_Bunny_360_10s_1MB.webm
+`ogv` | https://filesamples.com/samples/video/ogv/sample_640x360.ogv
+`mp3` | https://storage.googleapis.com/media-session/elephants-dream/the-wires.mp3
+`HLS(m3u8)` | https://bitdash-a.akamaihd.net/content/MI201109210084_1/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8
+`DASH(mpd)` | http://dash.edgesuite.net/envivio/EnvivioDash3/manifest.mpd
+
+## Acknowledgments
+
+Inspired by [react-themed-player](https://github.com/vivek-nutcrackerz/react-themed-player).
