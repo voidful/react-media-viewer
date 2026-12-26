@@ -1,3 +1,2 @@
-import Player from './Player'
-
-export default Player
+export { default } from './Player'
+export { default as SizedPlayer, parseAspectRatio } from './SizedPlayer'

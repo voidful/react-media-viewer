@@ -1,32 +1,12 @@
 {
-  "parser": "babel-eslint",
-
-  "env": {
-    "browser": true,
-    "node": true,
-    "es6": true,
-    "jest": true
-  },
-
-  "globals": {
-
-  },
-
+  "env": { "browser": true, "node": true, "es2022": true, "jest": true },
   "parserOptions": {
-    "ecmaVersion": 7,
+    "ecmaVersion": "latest",
     "sourceType": "module",
-    "ecmaFeatures": {
-      "jsx": true
-    }
+    "ecmaFeatures": { "jsx": true }
   },
-
-  "plugins": [
-    "react"
-  ],
+  "plugins": ["react"],
+  "settings": { "react": { "version": "detect" } },
   "extends": ["eslint:recommended", "plugin:react/recommended"],
-
-  "rules": {
-    // overrides
-    "no-multiple-empty-lines": ["error", {"max": 2}]
-  }
+  "rules": { "no-multiple-empty-lines": ["error", {"max": 2}] }
 }

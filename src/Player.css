@@ -1,128 +1,129 @@
-:root {
-    --highlight-color: #93e9be;
-    --icon-focus-color: #93e9be;
-    --background-color: #000000;
+.player-wrapper {
+    position: relative;
+    max-width: 100%;
+    background: var(--background-color);
+    color: #fff;
+    overflow: hidden;
+    container-type: inline-size;
+    isolation: isolate;
 }
 
+.player-wrapper:fullscreen {
+    max-width: none;
+}
 
-.react-player {
+.player-wrapper .react-player,
+.player-wrapper .rtl-controls-container {
     position: absolute;
-    background-color: var(--background-color);
+    inset: 0;
 }
 
-
-.player-wrapper > div > video {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-color: var(--background-color);
+.player-wrapper video {
+    display: block;
+    object-fit: contain;
 }
 
-.rtl-controls-container {
-    width: 100%;
-    height: 100%;
-    position: absolute;
+.player-wrapper .rtl-controls-container {
+    pointer-events: none;
+    font: 14px/1.4 system-ui, sans-serif;
 }
 
-.rtl-controls-top-bar {
+.player-wrapper .rtl-controls-top-bar {
     display: flex;
     flex-direction: column;
-    opacity: 0;
     text-align: center;
 }
 
-
-.rtl-controls-top-bar-title {
-    width: 100%;
+.player-wrapper .rtl-controls-top-bar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline: 1rem;
 }
 
-.rtl-controls-top-bar-subtitle {
-    width: 100%;
-}
-
-.rtl-controls-bottom-bar {
+.player-wrapper .rtl-controls-bottom-bar {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 0.4rem 0.65rem 0.15rem;
+    pointer-events: auto;
     display: flex;
     flex-direction: column;
-    padding-top: 20px;
-    opacity: 0;
+    justify-content: flex-end;
 }
 
-@media only screen {
-    .rtl-controls-top-bar:active, .rtl-controls-bottom-bar:active {
-        opacity: 1;
+.player-wrapper .rtl-controls-bottom-bar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+}
+
+.player-wrapper .rtl-controls-bottom-bar-button {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+}
+
+.player-wrapper .rtl-controls-bottom-bar-button:hover {
+    background: var(--icon-focus-color);
+}
+
+.player-wrapper .rtl-controls-bottom-bar-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.player-wrapper:focus-visible,
+.player-wrapper :focus-visible {
+    outline: 2px solid white;
+    outline-offset: -2px;
+}
+
+.player-wrapper .rtl-timeline {
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: var(--highlight-color);
+}
+
+.player-wrapper .rtl-controls-bottom-bar-time {
+    font-variant-numeric: tabular-nums;
+    margin: 0 auto 0 0.3em;
+    white-space: nowrap;
+}
+
+@container (max-width: 350px) {
+    .player-wrapper .rtl-controls-bottom-bar-button {
+        width: 34px;
+        height: 36px;
+    }
+    .player-wrapper .rtl-controls-bottom-bar-time {
+        font-size: 12px;
     }
 }
 
-.rtl-controls-top-bar:hover, .rtl-controls-bottom-bar:hover {
-    opacity: 1;
+@container (max-width: 265px) {
+    .player-wrapper .rtl-controls-bottom-bar-time {
+        white-space: normal;
+    }
+    .player-wrapper .rtl-controls-bottom-bar-buttons {
+        flex-wrap: wrap;
+    }
 }
 
-.rtl-controls-bottom-bar-left {
-    display: flex;
-    flex-direction: row;
-}
-
-.rtl-controls-bottom-bar-buttons {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.rtl-controls-bottom-bar-button:hover {
-    filter: drop-shadow(0px 0px 6px var(--highlight-color));
-    cursor: pointer;
-}
-
-.rangeslider-horizontal {
-    height: 5px;
-    border-radius: 0px;
-}
-
-.rangeslider {
-    margin: 0px !important;
-    margin-top: -5px !important;
-}
-
-.rangeslider-horizontal {
-    height: 5px !important;
-    user-select: none;
-}
-
-.rangeslider__labels {
-    display: none !important;
-}
-
-.rangeslider__handle {
-    height: 20px !important;
-    width: 20px !important;
-}
-
-.rangeslider-horizontal .rangeslider__handle:after {
-    width: 10px !important;
-    height: 10px !important;
-    top: 5px !important;
-    left: 5px !important;
-}
-
-.rangeslider-horizontal .rangeslider__fill {
-    background-color: var(--highlight-color) !important;
-}
-
-.rangeslider-horizontal .rangeslider__handle {
-    visibility: hidden;
-}
-
-.rangeslider-horizontal:hover .rangeslider__handle {
-    visibility: visible;
-}
-
-.rangeslider-horizontal:hover {
-    cursor: pointer;
-}
-
-.rangeslider-horizontal .rangeslider__handle:focus {
-    visibility: visible;
-    outline: 0 !important;
+@media (hover: hover) {
+    .player-wrapper:not(:hover):not(:focus-within) .rtl-controls-container.is-playing > div {
+        opacity: 0;
+    }
 }

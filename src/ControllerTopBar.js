@@ -1,4 +1,5 @@
 import React, {Component} from 'react'
+import PropTypes from "prop-types"
 import {convertHexToRgbA} from './utils'
 
 export default class ControllerTopBar extends Component {
@@ -31,4 +32,9 @@ export default class ControllerTopBar extends Component {
       </div>
     );
   }
+}
+ControllerTopBar.propTypes = {
+    theme: PropTypes.object.isRequired,
+    title: PropTypes.node,
+    subtitle: PropTypes.node
 }

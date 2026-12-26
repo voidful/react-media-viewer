@@ -1,22 +1,32 @@
 name: Build and Deploy
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Build 🔧
-        uses: actions/checkout@v2 # If you're using actions/checkout@v2 you must set persist-credentials to false in most cases for the deployment to work correctly.
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v6
         with:
-          node-version: '10.x'
-      - run: |
-          npm install
-          npm run demo
-      - name: Deploy 🚀
-        uses: peaceiris/actions-gh-pages@v3
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
-          github_token: ${{ secrets.ACCESS_TOKEN }}
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: yarn lint
+      - run: yarn test --runInBand
+      - run: yarn run release
+      - run: yarn run demo
+      - name: Deploy demo
+        if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.ACCESS_TOKEN }}
           publish_dir: ./build

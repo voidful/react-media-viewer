@@ -1,52 +1,25 @@
-const path = require('path');
-const webpack = require('webpack');
-const packageJson = require('./package.json');
+const path = require('path')
+const webpack = require('webpack')
 
 module.exports = {
-    entry: path.join(__dirname, './src/index.js'),
+    mode: 'production',
+    entry: './src/index.js',
     output: {
-        path: path.join(__dirname, 'dist'),
+        path: path.resolve(__dirname, 'dist'),
         filename: 'media-viewer.js',
-        library: packageJson.name,
-        libraryTarget: 'umd'
+        library: { name: 'react-media-viewer', type: 'umd' },
+        globalObject: 'this',
+        clean: true
+    },
+    externals: {
+        react: { commonjs: 'react', commonjs2: 'react', amd: 'react', root: 'React' },
+        'react-dom': { commonjs: 'react-dom', commonjs2: 'react-dom', amd: 'react-dom', root: 'ReactDOM' }
     },
     module: {
         rules: [
-            {
-                test: /\.?js$/,
-                exclude: [
-                    /node_modules/,
-                    path.resolve(__dirname, './src/__tests__/'),
-                    path.resolve(__dirname, './src/demo/')
-                ],
-                include: path.join(__dirname, 'src'),
-                use: [
-                    {
-                        loader: 'babel-loader',
-                        options: {
-                            presets: ["@babel/preset-env", "@babel/preset-react"]
-                        }
-                    }
-                ]
-            },
-            {
-                test: /\.css$/, use: ["style-loader", "css-loader"],
-                exclude: [
-                    path.resolve(__dirname, './src/demo/'),
-                    path.resolve(__dirname, './src/__tests__/')
-                ]
-            }
+            { test: /\.js$/, include: path.join(__dirname, 'src'), use: 'babel-loader' },
+            { test: /\.css$/, use: ['style-loader', 'css-loader'] }
         ]
     },
-    plugins: [
-        new webpack.optimize.SplitChunksPlugin({
-            chunks: 'vendor',
-            minChunks(module) {
-                return module.context && module.context.indexOf('node_modules') !== -1;
-            }
-        }),
-        new webpack.optimize.SplitChunksPlugin({
-            chunks: 'manifest'
-        })
-    ]
+    plugins: [new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 1 })]
 }
