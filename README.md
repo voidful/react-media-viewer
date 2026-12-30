@@ -3,6 +3,8 @@
 A React 17/18 media player with a local file demo, a keyboard-accessible timeline,
 and playback callbacks. Built on [react-player](https://www.npmjs.com/package/react-player).
 
+[Dependencies](package.json) · [Tests](test) · [Source](src)
+
 ## Try two local videos
 
 Open [the demo](https://voidful.github.io/react-media-viewer/) or build it locally.
